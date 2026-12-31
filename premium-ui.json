@@ -1,0 +1,11 @@
+{
+  "profile": "product-admin",
+  "sourceRoots": ["web"],
+  "locale": "en",
+  "canonicalMap": "UX-CONTRACT.md",
+  "requiredCapabilities": ["Form", "Scrollbar"],
+  "commands": {
+    "unit": "python -m pytest -q tests/test_service.py",
+    "browser": "python -m pytest -q tests/test_browser.py"
+  }
+}

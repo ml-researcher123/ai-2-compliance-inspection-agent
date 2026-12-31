@@ -1,0 +1,62 @@
+[
+  {
+    "rule_id": "SEC-01", "active": true, "severity": "High",
+    "title": "Shared credentials",
+    "terms": ["password", "credential", "login", "account"],
+    "reason": "Sharing account credentials prevents individual access tracking."
+  },
+  {
+    "rule_id": "SEC-02", "active": true, "severity": "High",
+    "title": "Unencrypted storage",
+    "terms": ["unencrypted", "plain text", "plaintext", "encrypt", "cleartext"],
+    "reason": "Storing sensitive data without encryption can expose it to unauthorized readers."
+  },
+  {
+    "rule_id": "SEC-03", "active": true, "severity": "High",
+    "title": "Optional multi-factor authentication",
+    "terms": ["mfa", "two-factor", "multi-factor", "2fa", "multifactor"],
+    "reason": "Allowing privileged access without a second factor weakens account protection."
+  },
+  {
+    "rule_id": "SEC-04", "active": true, "severity": "Medium",
+    "title": "Disabled audit logging",
+    "terms": ["log", "audit trail"],
+    "reason": "Disabling audit logs prevents reviewers from tracing important actions."
+  },
+  {
+    "rule_id": "PRV-01", "active": true, "severity": "Medium",
+    "title": "Indefinite retention",
+    "terms": ["retain", "storage", "kept", "keep", "stored", "indefinit", "forever", "retention"],
+    "reason": "Keeping personal records indefinitely exceeds the permitted retention period."
+  },
+  {
+    "rule_id": "PRV-02", "active": true, "severity": "High",
+    "title": "Unapproved data sharing",
+    "terms": ["third part", "third-part", "vendor", "consent", "partner", "sell"],
+    "reason": "Sharing personal data with third parties requires prior consent."
+  },
+  {
+    "rule_id": "PRV-03", "active": true, "severity": "Medium",
+    "title": "Personal email transfers",
+    "terms": ["mail", "inbox"],
+    "reason": "Sending work records to a personal inbox bypasses managed email controls."
+  },
+  {
+    "rule_id": "ACC-01", "active": true, "severity": "High",
+    "title": "Unrestricted administrator access",
+    "terms": ["admin", "root access", "privilege"],
+    "reason": "Giving all staff administrator rights violates least privilege."
+  },
+  {
+    "rule_id": "ACC-02", "active": true, "severity": "Medium",
+    "title": "Former staff access",
+    "terms": ["former", "resign", "leaver", "terminated", "departure", "offboard"],
+    "reason": "Former staff must not retain access after employment ends."
+  },
+  {
+    "rule_id": "OPS-01", "active": true, "severity": "Low",
+    "title": "Untested backups",
+    "terms": ["backup", "back-up", "restore test", "recovery test"],
+    "reason": "Skipping backup restore tests leaves recovery unverified."
+  }
+]

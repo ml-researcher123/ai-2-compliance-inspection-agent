@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Document review — Proofline</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<header><div class="wrap row">
+  <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+    <rect width="34" height="34" rx="10" fill="currentColor"/>
+    <path d="M9 10h16M9 16h9M9 22h4M18 22l3 3 6-8" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>Proofline</div>
+  <span class="context">Compliance review</span>
+  <button id="rulesButton" disabled>Rule book</button>
+  <button disabled id="newButton" class="primary"><span aria-hidden="true">＋</span> New document</button>
+</div></header>
+<main class="wrap">
+  <div class="row heading">
+    <div class="grow">
+      <h1 id="title">Data handling policy</h1>
+      <div class="meta" id="meta">Sample document</div>
+    </div>
+    <span id="status" class="status">In review</span>
+    <button disabled id="decide">Review decision</button>
+  </div>
+  <div class="grid">
+    <section class="panel">
+      <div class="row bar">
+        <h2 class="grow">Source document</h2>
+        <label class="toggle"><input type="checkbox" id="show" checked> Highlights</label>
+      </div>
+      <div id="source" tabindex="0" dir="auto" aria-label="Source text"></div>
+    </section>
+    <section class="panel">
+      <div class="row bar">
+        <h2>Findings <span id="count"></span></h2>
+        <button disabled id="retry" class="quiet" hidden>Retry inspection</button>
+        <button disabled id="stop" class="quiet" hidden>Stop</button>
+      </div>
+      <p id="feedback" role="status"></p>
+      <div id="notes"></div>
+    </section>
+  </div>
+  <footer class="row"><span id="model">Local inspection · AI-2</span><span>Only you can approve or reject a document.</span></footer>
+</main>
+<dialog id="editor" aria-labelledby="editorTitle">
+  <form novalidate>
+    <h2 id="editorTitle">New document</h2>
+    <p>Paste text or open one UTF-8 .txt or .md file (400 KB max). A new inspection replaces this review.</p>
+    <label for="file">Local file</label>
+    <input id="file" type="file" accept=".txt,.md" aria-describedby="error">
+    <label for="input">Document text</label>
+    <textarea class="resize-none" id="input" rows="9" dir="auto" required aria-describedby="error" placeholder="Paste up to 100,000 characters here"></textarea>
+    <p id="error" role="alert"></p>
+    <div class="row actions">
+      <button disabled type="button" class="cancel">Cancel</button>
+      <button id="start" class="primary">Inspect document</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="book" aria-labelledby="bookTitle">
+  <div class="row"><h2 id="bookTitle">Active rules</h2><button disabled class="cancel">Close</button></div>
+  <p>Mock policy for this inspection</p>
+  <div id="catalog"></div>
+</dialog>
+<dialog id="decision" aria-labelledby="decisionTitle">
+  <h2 id="decisionTitle">Review decision</h2>
+  <p id="decisionText"></p>
+  <p>This decision is yours alone. It stays in this tab until you reload or replace the document.</p>
+  <div class="row actions">
+    <button disabled class="cancel" autofocus>Cancel</button>
+    <button disabled id="reject" class="danger">Reject</button>
+    <button disabled id="approve" class="primary">Approve</button>
+  </div>
+</dialog>
+</body>
+</html>
